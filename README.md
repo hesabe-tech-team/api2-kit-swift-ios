@@ -17,20 +17,27 @@ button, the one file that is hosted.
 case and its code. [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) explains what happens
 at each step of a payment.
 
-Status, 27 November 2026: every Hesabe call the SDK makes was run against the sandbox.
+Status, 1 December 2026: every Hesabe call the SDK makes was run against the sandbox.
 The package and the demo app are compiled, and the package unit tested, by GitHub
 Actions. The demo as it is here was driven by a UI test on an iPhone 16 simulator in
-GitHub Actions, against the sandbox: a KNET payment, a card payment in the card form, a
-payment that saves the card, a card saved without a charge, a charge on that saved card,
-removing a card, a cancelled payment, the method list and the Indirect Method page. Each
-payment ended on the result screen with the server's own confirmation beside the SDK's.
+GitHub Actions on 27 November 2026, against the sandbox: a KNET payment, a card payment
+in the card form, a payment that saves the card, a card saved without a charge, a charge
+on that saved card, removing a card, a cancelled payment, the method list and the
+Indirect Method page. Each payment ended on the result screen with the server's own
+confirmation beside the SDK's.
 
-Run only on an earlier version, on 17 November 2026: a card payment through a 3-D Secure
-challenge page on a simulator, and a declined card (expiry `05/39`) in the card form in a
-desktop browser presenting itself as an iPhone web view. The sandbox paid that card and
-expiry on 27 November 2026, so a declined card has not been run on this version.
+The demo was then run on an iPhone against a production account on 1 December 2026,
+with real cards and payments of 0.250 KWD: an Apple Pay payment (type `11`) and a closed
+Apple Pay sheet, a KNET payment and a cancelled one, a card payment through 3-D Secure
+in the card form, a card declined for a wrong CVV, a card saved without a charge, a
+charge on that saved card, a payment that saves the card, removing the cards, the method
+list, the Indirect Method page, and a KNET payment that the app settled at its next
+launch after it was closed mid-payment.
 
-The Apple Pay button has not been run yet, and nothing has been run on an iPhone.
+Not run: American Express, which neither account has, and a declined card on the
+sandbox, where the card form paid the test card with expiry `05/39` on 27 November 2026.
+The Apple Pay payment used an earlier version of the hosted page, as
+[Step 5](#why-the-button-is-a-web-view) says.
 
 ## What you need before starting
 
@@ -248,10 +255,11 @@ You host the page, on the domain Hesabe registered with Apple for your account. 
 Apple Pay payment type has its own registration: on a production account in November
 2026 the same domain was accepted for type `11` and refused for type `13`.
 
-An earlier version of this page took a production payment in September 2026, from a
-merchant's own domain and with an embedded session. With the plain session from Step 1,
-Hesabe answered the page's merchant validation with a valid Apple session on production
-on 27 November 2026. A payment has not been made with a plain session yet.
+The button took a production payment on 1 December 2026: payment type `11`, on an
+iPhone, from a merchant's own domain, with the plain session from Step 1. The page it
+loaded was an earlier version of this one, from before the three lines that take the
+button's wording, colours and language from the app. Those three settings have not been
+run with a payment.
 
 ## Step 6. Save cards and charge them later
 

@@ -261,10 +261,11 @@ Hesabe charges, and "Try again" with the reason when the page cannot start.
 - The SDK reads everything off navigations and injects no script into the page. WebKit
   turns Apple Pay off in a web view the app has injected script into.
 
-The page as it is in this repository was not yet used for a payment. An earlier version
-of it took a production payment in September 2026, from a merchant's own domain. With the
-session described here, Hesabe answered the page's merchant validation with a valid Apple
-session on production on 27 November 2026.
+The button took a production payment on 1 December 2026: payment type `11`, on an
+iPhone, from a merchant's own domain, with the session described here. The page it loaded
+was an earlier version of the one in this repository, from before the three lines that
+take the button's wording, colours and language from the app. Those three settings have
+not been run with a payment.
 
 ## What the web view has to do
 
@@ -358,11 +359,17 @@ The hosts an app using the SDK reaches:
   the card, a card saved without a charge, a charge on that saved card, removing a card,
   a cancelled payment, the method list and the Indirect Method page. The screenshots in
   these guides are from that run.
-- Run on 17 November 2026 only, on an earlier version: a card payment through a 3-D
-  Secure challenge page, and a declined card in the card form in a desktop browser. The
-  sandbox paid the same card and expiry on 27 November 2026, so a declined card has not
-  been run on this version.
+- The demo was run on an iPhone against a production account on 1 December 2026, with
+  real cards and payments of 0.250 KWD: an Apple Pay payment (type `11`) and a closed
+  Apple Pay sheet, a KNET payment and a cancelled one, a card payment through 3-D Secure
+  in the card form, a card declined for a wrong CVV, a card saved without a charge, a
+  charge on that saved card, a payment that saves the card, removing the cards, the
+  method list, the Indirect Method page, and a KNET payment that the app settled at its
+  next launch after it was closed mid-payment.
+- The Apple Pay payment used an earlier version of the hosted page, as
+  [Apple Pay](#apple-pay) says.
 - A CocoaPods project with the package added was built with Xcode 16.4 and CocoaPods
   1.17.0, with and without `use_frameworks!`, on 27 November 2026.
-- The Apple Pay button has not taken a payment yet, and nothing has been run on an
-  iPhone.
+- Not run: American Express, which neither account has, and a declined card on the
+  sandbox, where the card form paid the test card with expiry `05/39` on 27 November
+  2026.
