@@ -151,6 +151,12 @@ extension PaymentWebViewController: WKNavigationDelegate {
         guard let url = navigationAction.request.url else { return .allow }
         let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
 
+        // The return URL is never loaded: a slow or missing page on the merchant's
+        // site must not strand a customer who has paid. It is checked before the
+        // hand-off below, so a return URL in the app's own scheme ends the payment
+        // instead of being opened as a link to an app.
+        if isMainFrame, endIfReturn(url) { return .cancel }
+
         // KNET and several issuers hand 3-D Secure to a banking app over a custom
         // scheme. WKWebView drops those silently and the customer is left on a dead
         // page. Frames keep their about:, blob: and data: documents.
@@ -161,10 +167,6 @@ extension PaymentWebViewController: WKNavigationDelegate {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
             return .cancel
         }
-
-        // The return URL is never loaded: a slow or missing page on the merchant's
-        // site must not strand a customer who has paid.
-        if isMainFrame, endIfReturn(url) { return .cancel }
         return .allow
     }
 
@@ -221,6 +223,9 @@ extension PaymentWebViewController: WKNavigationDelegate {
     private func fail(_ error: Error) {
         progress.stopAnimating()
         let error = error as NSError
+        // A return URL the web view cannot load, such as one in the app's own scheme
+        // reached by Hesabe's redirect, still ends the payment.
+        if endIfReturn(error.userInfo[NSURLErrorFailingURLErrorKey] as? URL) { return }
         // Both are the echo of a navigation this delegate cancelled itself.
         if error.domain == NSURLErrorDomain, error.code == NSURLErrorCancelled { return }
         if error.domain == "WebKitErrorDomain", error.code == 102 { return }

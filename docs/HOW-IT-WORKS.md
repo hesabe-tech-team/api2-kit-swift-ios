@@ -276,7 +276,9 @@ screen with the `Hesabe` product has to do the same things:
   WebKit reports to `didReceiveServerRedirectForProvisionalNavigation` and not to the
   navigation policy callback. The SDK checks the URL in the policy callback, the redirect
   callback and the response callback, and cancels the navigation in each, so a slow or
-  missing page on the merchant's site cannot strand a customer who has paid.
+  missing page on the merchant's site cannot strand a customer who has paid. The return
+  URL is checked before the hand-off to banking apps below, so a return URL in the app's
+  own scheme ends the payment, and a return URL that fails to load ends it too.
 - **Hand off to banking apps.** KNET and several issuers send the customer to a banking
   app over a custom URL scheme. A web view drops those silently. The SDK opens them with
   the system.

@@ -299,6 +299,22 @@ final class HesabeTests: XCTestCase {
         XCTAssertFalse(urls.matches(try XCTUnwrap(URL(string: "https://sandbox.hesabe.com/payment?data=9e5a"))))
     }
 
+    func testReturnURLsMatchAnAppsOwnSchemeAndNoLookAlike() throws {
+        let app = ReturnURLs(try XCTUnwrap(URL(string: "myshop://hesabe/return")))
+        XCTAssertTrue(app.matches(try XCTUnwrap(URL(string: "myshop://hesabe/return?data=9e5a"))))
+        XCTAssertTrue(app.matches(try XCTUnwrap(URL(string: "MYSHOP://HESABE/return/"))))
+        XCTAssertFalse(app.matches(try XCTUnwrap(URL(string: "https://hesabe/return?data=9e5a"))))
+        XCTAssertFalse(app.matches(try XCTUnwrap(URL(string: "myshop://hesabe/other"))))
+
+        let noHost = ReturnURLs(try XCTUnwrap(URL(string: "myshop:/return")))
+        XCTAssertTrue(noHost.matches(try XCTUnwrap(URL(string: "myshop:/return?data=9e5a"))))
+
+        let web = ReturnURLs(try XCTUnwrap(URL(string: "https://example.com/return")))
+        XCTAssertFalse(web.matches(try XCTUnwrap(URL(string: "https://example.com.example.net/return"))))
+        XCTAssertFalse(web.matches(try XCTUnwrap(URL(string: "https://example.com:8443/return"))))
+        XCTAssertFalse(web.matches(try XCTUnwrap(URL(string: "http://example.com/return"))))
+    }
+
     // MARK: - Pending payments
 
     func testPendingPaymentsSurviveUntilResolved() throws {
