@@ -12,8 +12,12 @@ final class PaymentWebViewController: UIViewController {
         case returned
         /// The customer tapped Cancel.
         case canceled
-        /// The page could not be loaded, or the connection dropped.
+        /// The first page could not be loaded, or Hesabe refused the session. Nothing
+        /// can have been paid on a page the customer never saw.
         case failed(HesabeError)
+        /// A page failed, or the web content stopped, after the first page was on
+        /// screen. The customer may already have paid on it or in a banking app.
+        case lost
     }
 
     private let pageURL: URL
@@ -217,7 +221,7 @@ extension PaymentWebViewController: WKNavigationDelegate {
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        finish(.failed(.connection("the payment page stopped")))
+        finish(hasShownPage ? .lost : .failed(.connection("the payment page stopped")))
     }
 
     private func fail(_ error: Error) {
@@ -229,7 +233,9 @@ extension PaymentWebViewController: WKNavigationDelegate {
         // Both are the echo of a navigation this delegate cancelled itself.
         if error.domain == NSURLErrorDomain, error.code == NSURLErrorCancelled { return }
         if error.domain == "WebKitErrorDomain", error.code == 102 { return }
-        finish(.failed(.connection(error.localizedDescription)))
+        // Before the first page is on screen nothing can have been paid. After it, the
+        // page that failed may have been the way back from a payment.
+        finish(hasShownPage ? .lost : .failed(.connection(error.localizedDescription)))
     }
 }
 

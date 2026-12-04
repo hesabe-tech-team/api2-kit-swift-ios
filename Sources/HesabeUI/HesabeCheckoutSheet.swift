@@ -114,13 +114,16 @@ public final class HesabeCheckoutSheet {
         page.showConfirming(strings.confirming)
         var result: PaymentResult
         switch outcome {
-        case .returned:
+        case .returned, .lost:
+            // A page that failed mid-payment is looked up like a return: no transaction
+            // then is `.unconfirmed`, and the token stays for recoverPayments().
             result = await client.settle(token: details.token, afterReturn: true)
         case .canceled:
             result = await client.settle(token: details.token, afterReturn: false)
         case .failed(let error):
             result = await client.settle(token: details.token, afterReturn: false)
-            // No transaction at Hesabe means the page failed before anything was paid.
+            // No transaction at Hesabe means the first page never loaded: nothing was
+            // paid, and the session can be presented again.
             if result == .canceled { result = .notStarted(error) }
         }
 

@@ -143,27 +143,35 @@ mobile page on every device.
 
 ## How the result is decided
 
-The flow in the web view ends in one of three ways: Hesabe navigates to a return URL, the
-customer taps Cancel, or the page fails to load. None of them says how the payment ended.
-Reaching `responseUrl` proves nothing, and the Apple Pay sheet says "Done" before Hesabe
-answers. So in every case the SDK asks Hesabe, with
+The flow in the web view ends in one of four ways: Hesabe navigates to a return URL, the
+customer taps Cancel, the first page fails to load, or a later page fails. None of them
+says how the payment ended. Reaching `responseUrl` proves nothing, and the Apple Pay
+sheet says "Done" before Hesabe answers. So in every case the SDK asks Hesabe, with
 `GET api/transaction/enquire/<token>`:
 
-| What Hesabe has for the token | After a return | After Cancel |
+| What Hesabe has for the token | How the flow ended | Result |
 |---|---|---|
-| An attempt with status `SUCCESSFUL` | `.paid` | `.paid` |
-| An attempt with status `AUTHORIZED` and amount `0.000` | `.cardSaved` | `.cardSaved` |
-| An attempt with status `FAILED`, `CANCELLED` or `DECLINED` | `.failed` | `.failed` |
-| An attempt with any other status | `.pending` | `.pending` |
-| No transaction: HTTP 404 "Transaction not found" | `.unconfirmed(.noTransaction)` | `.canceled` |
-| No answer from Hesabe | `.unconfirmed` | `.unconfirmed` |
+| An attempt with status `SUCCESSFUL` | Any way | `.paid` |
+| An attempt with status `AUTHORIZED` and amount `0.000` | Any way | `.cardSaved` |
+| An attempt with status `FAILED`, `CANCELLED` or `DECLINED` | Any way | `.failed` |
+| An attempt with any other status | Any way | `.pending` |
+| No transaction: HTTP 404 "Transaction not found" | A return | `.unconfirmed(.noTransaction)` |
+| No transaction | Cancel | `.canceled` |
+| No transaction | The first page never loaded | `.notStarted` |
+| No transaction | A page failed, or the web view stopped, after the first page was shown | `.unconfirmed(.noTransaction)` |
+| No answer from Hesabe | Any way | `.unconfirmed` |
 
 - After a return a transaction is expected, so the lookup is repeated for about ten
   seconds while Hesabe records it: five lookups at most, because Hesabe limits lookups.
 - After Cancel there is one lookup. A customer who paid and then tapped Cancel still gets
   `.paid`.
-- When the page failed to load and Hesabe has no transaction, the result is
-  `.notStarted`: nothing was paid.
+- When the first page never loaded there is one lookup. No transaction then means that
+  nothing was paid: `.notStarted`.
+- When a page fails after the first one was shown, or the web view's process stops, the
+  customer may already have paid on the page or in a banking app. Hesabe is asked as
+  after a return. No transaction is then `.unconfirmed(.noTransaction)`, never
+  `.notStarted`: the token stays written down, and `recoverPayments()` asks again at the
+  next launch.
 - A session Hesabe has recorded several attempts for is paid if any of them is.
 
 The statuses were read on the sandbox in November 2026: `SUCCESSFUL` for a paid KNET and
