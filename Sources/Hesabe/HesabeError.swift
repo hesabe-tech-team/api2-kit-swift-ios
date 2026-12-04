@@ -6,8 +6,8 @@ public enum HesabeError: Error, Sendable, Hashable {
     case configuration(String)
     /// Hesabe could not be reached, or the connection dropped.
     case connection(String)
-    /// Hesabe refused the session: it is malformed, already used, or from the other
-    /// environment. Create a new one on your server.
+    /// Hesabe refused the session: the value is not a session, or the session was
+    /// already paid. Create a new one on your server.
     case rejected(String)
     /// The payment flow ended and Hesabe has no transaction for the session yet.
     case noTransaction

@@ -307,7 +307,7 @@ As run on the sandbox in November 2026:
 | Call | Who makes it | Answer |
 |---|---|---|
 | `POST checkout` | Your server | The session's `token` and `response.data`. |
-| `GET api/checkout-details?data=<data>` | The SDK | The session's token, amount, currency and enabled payment types. HTTP 400 for a session that is malformed, already used or from the other environment. |
+| `GET api/checkout-details?data=<data>` | The SDK | The session's token, amount, currency and enabled payment types. HTTP 400 "Failed to decrypt data parameter" for a value that is not a session. HTTP 404 "Checkout session not found or already processed" for a session that was paid (December 2026). |
 | `GET payment?data=<data>` | The SDK | Hesabe's page with every method. |
 | `GET payment?data=<data>&paymentType=1` | The SDK | A redirect straight to KNET. |
 | `GET pay/webview?data=<data>&locale=en` | The SDK | The embedded card form. HTTP 403 to anything but an in-app web view. |

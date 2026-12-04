@@ -461,9 +461,10 @@ The Hesabe calls, as run on the sandbox in November 2026:
 
 ## If something goes wrong
 
-- `.notStarted(.rejected("Failed to decrypt data parameter"))`: the string is not
-  `response.data`, the session was already used, or it was created on the other
-  environment.
+- `.notStarted(.rejected("Failed to decrypt data parameter"))`: the string is not a
+  session's `response.data`.
+- `.notStarted(.rejected("Checkout session not found or already processed"))`: Hesabe's
+  answer for a session that was already paid (sandbox, December 2026). Create a new one.
 - `.notStarted(.configuration("none of the requested payment methods is enabled..."))`:
   the methods you passed are not enabled on the account. Ask Hesabe to enable them.
 - The sheet stays on your own return page: `returnURLs` does not match the `responseUrl`
