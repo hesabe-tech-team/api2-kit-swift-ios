@@ -640,8 +640,15 @@ payments the SDK's own sheet and button started.
 |---|---|---|---|---|
 | KNET | `8888880000000001` | `09/30` | PIN `1234` | Paid |
 | Visa or Mastercard | `5123450000000008` | `01/39` | `100` | Paid |
+| Visa or Mastercard | `5123450000000008` | `05/39` | `100` | Declined, while the form is on MPGS |
 
 - KNET's sandbox page asks for the card, then shows a Confirm step.
+- After the card form's pay button the sandbox shows a 3-D Secure emulator page, "ACS
+  Emulator for 3DS V2". Its default result, "(Y) Authentication/Account Verification
+  Successful", goes on to the payment when you tap Submit (December 2026).
+- The card gateway behind the form is Hesabe's setting and changes: on 4 December 2026 it
+  was MPGS, which declined expiry `05/39`; on 27 November it was CyberSource, which paid
+  it.
 - A sandbox session is paid on `sandbox.hesabe.com` only, and a production session on
   `api.hesabe.com` only.
 - Apple Pay is tested on production. See

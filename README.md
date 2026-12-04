@@ -17,7 +17,7 @@ button, the one file that is hosted.
 case and its code. [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) explains what happens
 at each step of a payment.
 
-Status, 1 December 2026: every Hesabe call the SDK makes was run against the sandbox.
+Status, 4 December 2026: every Hesabe call the SDK makes was run against the sandbox.
 The package and the demo app are compiled, and the package unit tested, by GitHub
 Actions. The demo as it is here was driven by a UI test on an iPhone 16 simulator in
 GitHub Actions on 27 November 2026, against the sandbox: a KNET payment, a card payment
@@ -34,9 +34,14 @@ charge on that saved card, a payment that saves the card, removing the cards, th
 list, the Indirect Method page, and a KNET payment that the app settled at its next
 launch after it was closed mid-payment.
 
-Not run: American Express, which neither account has, and a declined card on the
-sandbox, where the card form paid the test card with expiry `05/39` on 27 November 2026.
-The Apple Pay payment used an earlier version of the hosted page, as
+The same UI test drove the demo again on 4 December 2026, against the sandbox, after the
+last change to the SDK: every flow of 27 November, and a card declined with expiry
+`05/39`. The sandbox now shows its 3-D Secure emulator for the test card. Each payment
+again ended with the server's confirmation beside the SDK's. The iPhone run of
+1 December was on the SDK before the changes of 4 December.
+
+Not run: American Express, which neither account has. The Apple Pay payment used an
+earlier version of the hosted page, as
 [Step 5](#why-the-button-is-a-web-view) says.
 
 ## What you need before starting
@@ -187,8 +192,9 @@ Direct Method.
 
 Check: on the sandbox, pay with KNET test card `8888880000000001`, expiry `09/30`, PIN
 `1234`. The sheet shows "Payment complete" and returns `.paid`. Then pay with `[.card]`
-and test card `5123450000000008`, expiry `01/39`, security code `100`. The card is paid
-in the form and the sheet returns `.paid`.
+and test card `5123450000000008`, expiry `01/39`, security code `100`. The sandbox shows
+a 3-D Secure emulator page: tap Submit. The card is paid in the form and the sheet
+returns `.paid`.
 
 ### The seven results
 

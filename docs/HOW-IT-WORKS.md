@@ -375,11 +375,14 @@ The hosts an app using the SDK reaches:
   in the card form, a card declined for a wrong CVV, a card saved without a charge, a
   charge on that saved card, a payment that saves the card, removing the cards, the
   method list, the Indirect Method page, and a KNET payment that the app settled at its
-  next launch after it was closed mid-payment.
+  next launch after it was closed mid-payment. That was the SDK before the changes of
+  4 December.
+- The same UI test drove the demo again on 4 December 2026, against the sandbox, after
+  the last change to the SDK: every flow of 27 November, and a card declined with expiry
+  `05/39`, which Hesabe recorded as `FAILED`. The sandbox now shows its 3-D Secure
+  emulator for the test card.
 - The Apple Pay payment used an earlier version of the hosted page, as
   [Apple Pay](#apple-pay) says.
 - A CocoaPods project with the package added was built with Xcode 16.4 and CocoaPods
   1.17.0, with and without `use_frameworks!`, on 27 November 2026.
-- Not run: American Express, which neither account has, and a declined card on the
-  sandbox, where the card form paid the test card with expiry `05/39` on 27 November
-  2026.
+- Not run: American Express, which neither account has.
