@@ -52,14 +52,14 @@ except Apple Pay.
 
 1. Choose File, Add Package Dependencies.
 2. Enter `https://github.com/hesabe-tech-team/api2-kit-swift-ios` in the search field.
-3. Set Dependency Rule to Up to Next Major Version, from `1.1.0`.
+3. Set Dependency Rule to Up to Next Major Version, from `1.2.0`.
 4. Choose Add Package, and add the `HesabeUI` product to your app target.
 
 ### In a `Package.swift`
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/hesabe-tech-team/api2-kit-swift-ios", from: "1.1.0"),
+    .package(url: "https://github.com/hesabe-tech-team/api2-kit-swift-ios", from: "1.2.0"),
 ],
 targets: [
     .target(
@@ -77,7 +77,7 @@ CocoaPods manages the `Pods` project, and the package belongs to your app's own 
 2. In the Project navigator select your app's project, not `Pods`. In the editor select
    the project again, above the targets, and open the Package Dependencies tab.
 3. Choose `+`, enter `https://github.com/hesabe-tech-team/api2-kit-swift-ios`, set
-   Dependency Rule to Up to Next Major Version from `1.1.0`, and choose Add Package.
+   Dependency Rule to Up to Next Major Version from `1.2.0`, and choose Add Package.
 4. Add the `HesabeUI` product to your app target.
 5. Build. Nothing changes in the `Podfile`.
 
