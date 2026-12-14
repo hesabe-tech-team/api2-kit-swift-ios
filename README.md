@@ -35,13 +35,16 @@ list, the Indirect Method page, and a KNET payment that the app settled at its n
 launch after it was closed mid-payment.
 
 The same UI test drove the demo again on 4 December 2026, against the sandbox, after the
-last change to the SDK: every flow of 27 November, and a card declined with expiry
-`05/39`. The sandbox now shows its 3-D Secure emulator for the test card. Each payment
-again ended with the server's confirmation beside the SDK's. The iPhone run of
+last change to what the SDK does: every flow of 27 November, and a card declined with
+expiry `05/39`. The sandbox now shows its 3-D Secure emulator for the test card. Each
+payment again ended with the server's confirmation beside the SDK's. The iPhone run of
 1 December was on the SDK before the changes of 4 December.
 
-Not run: American Express, which neither account has. The Apple Pay payment used an
-earlier version of the hosted page, as
+Not run: American Express. Hesabe turned it on for the sandbox account on 13 December
+2026, after these runs, and the card form lists it there as `AMEX`, the name the sheet
+looks for before it opens the form for American Express. The Hesabe Android, Flutter and
+React Native SDKs hold the same rule and were paid with American Express on that account
+on 14 December 2026. The Apple Pay payment used an earlier version of the hosted page, as
 [Step 5](#why-the-button-is-a-web-view) says.
 
 ## What you need before starting
