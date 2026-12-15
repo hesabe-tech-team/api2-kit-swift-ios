@@ -378,11 +378,16 @@ The hosts an app using the SDK reaches:
   next launch after it was closed mid-payment. That was the SDK before the changes of
   4 December.
 - The same UI test drove the demo again on 4 December 2026, against the sandbox, after
-  the last change to the SDK: every flow of 27 November, and a card declined with expiry
-  `05/39`, which Hesabe recorded as `FAILED`. The sandbox now shows its 3-D Secure
-  emulator for the test card.
+  the last change to what the SDK does: every flow of 27 November, and a card declined
+  with expiry `05/39`, which Hesabe recorded as `FAILED`. The sandbox now shows its
+  3-D Secure emulator for the test card.
 - The Apple Pay payment used an earlier version of the hosted page, as
   [Apple Pay](#apple-pay) says.
 - A CocoaPods project with the package added was built with Xcode 16.4 and CocoaPods
   1.17.0, with and without `use_frameworks!`, on 27 November 2026.
-- Not run: American Express, which neither account has.
+- Not run: American Express. Hesabe turned it on for the sandbox account on 13 December
+  2026, after the runs above. The card form lists it there as `AMEX` (read on
+  14 December 2026), the name `usesCardForm(for:)` looks for before the sheet opens the
+  form for American Express. The Hesabe Android, Flutter and React Native SDKs hold the
+  same rule, and each was run with American Express on that account on 14 December 2026:
+  a test card the gateway approves was paid, and one it declines failed.

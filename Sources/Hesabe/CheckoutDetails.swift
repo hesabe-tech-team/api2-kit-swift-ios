@@ -56,9 +56,9 @@ public struct CheckoutDetails: Sendable, Hashable, Decodable {
     /// the sandbox on 26 November 2026. Every other method opens Hesabe's payment page.
     public func usesCardForm(for method: PaymentMethod) -> Bool {
         guard method.isCard, !directGateways.isEmpty else { return false }
-        // Hesabe's name for American Express in this list has not been seen: no account
-        // the SDK was run against has it (November 2026). The names seen are capitals
-        // with underscores, as in `UNION_PAY`, so `AMEX` and `AMERICAN_EXPRESS` both count.
+        // Hesabe lists American Express as `AMEX` (sandbox, 14 December 2026). The other
+        // names seen are capitals with underscores, as in `UNION_PAY`, so a longer
+        // `AMERICAN_EXPRESS` counts too.
         return !method.isAmex || directCardSchemes.contains { $0.uppercased().hasPrefix("AM") }
     }
 
